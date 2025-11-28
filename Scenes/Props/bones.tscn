@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://p8jj2lcc3bcp"]
+
+[ext_resource type="Texture2D" uid="uid://dal6bbk2ecxwl" path="res://Assets/Sprites/Skull&Bones - FrodoUndead.png" id="1_ihqdg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kdmyd"]
+bounce = 0.1
+absorbent = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8vgm"]
+atlas = ExtResource("1_ihqdg")
+region = Rect2(0, 105, 115, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xmwpp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8vgm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u78k2"]
+size = Vector2(93.3333, 12.7273)
+
+[node name="Bones" type="RigidBody2D"]
+collision_layer = 4
+collision_mask = 7
+physics_material_override = SubResource("PhysicsMaterial_kdmyd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.125, -0.875)
+scale = Vector2(0.176087, 0.235714)
+sprite_frames = SubResource("SpriteFrames_xmwpp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.249998, -0.5)
+scale = Vector2(0.15, 0.235714)
+shape = SubResource("RectangleShape2D_u78k2")

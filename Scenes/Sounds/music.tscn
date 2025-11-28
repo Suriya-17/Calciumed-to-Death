@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bksmb4ha3vfph"]
+
+[ext_resource type="AudioStream" uid="uid://b62i4hf7sge2w" path="res://Assets/Sounds/a_welcome_hauntingMP3.mp3" id="1_boi5j"]
+
+[node name="Music" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_boi5j")
+autoplay = true
+bus = &"Music"

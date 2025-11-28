@@ -1,0 +1,75 @@
+[gd_scene load_steps=4 format=3 uid="uid://b417kd6ja0ecd"]
+
+[ext_resource type="FontFile" uid="uid://bsudux427ijap" path="res://Assets/Fonts/DungeonFont.ttf" id="1_roj86"]
+[ext_resource type="Script" uid="uid://btq0rwjeshb4j" path="res://Scripts/title_screen.gd" id="1_sufyd"]
+[ext_resource type="Texture2D" uid="uid://bfl1ssabhcrkm" path="res://Assets/Sprites/Parallax Background/Background/Background.png" id="2_kjbj0"]
+
+[node name="Title_Screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sufyd")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kjbj0")
+
+[node name="Ui_Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu_Centering" type="CenterContainer" parent="Ui_Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu_Container" type="VBoxContainer" parent="Ui_Root/Menu_Centering"]
+layout_mode = 2
+theme_override_constants/separation = 31
+
+[node name="Title" type="Label" parent="Ui_Root/Menu_Centering/Menu_Container"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_roj86")
+theme_override_font_sizes/font_size = 60
+text = "Calciumed to Death"
+
+[node name="Play" type="Button" parent="Ui_Root/Menu_Centering/Menu_Container"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_roj86")
+theme_override_font_sizes/font_size = 46
+text = "Play
+"
+
+[node name="Instructions" type="Button" parent="Ui_Root/Menu_Centering/Menu_Container"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_roj86")
+theme_override_font_sizes/font_size = 46
+text = "Instructions
+"
+
+[node name="Credits" type="Button" parent="Ui_Root/Menu_Centering/Menu_Container"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_roj86")
+theme_override_font_sizes/font_size = 46
+text = "Credits
+"
+
+[connection signal="pressed" from="Ui_Root/Menu_Centering/Menu_Container/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Ui_Root/Menu_Centering/Menu_Container/Instructions" to="." method="_on_instructions_pressed"]
+[connection signal="pressed" from="Ui_Root/Menu_Centering/Menu_Container/Credits" to="." method="_on_credits_pressed"]

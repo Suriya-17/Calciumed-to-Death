@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbk6w8bjc4puo"]
+
+[ext_resource type="Texture2D" uid="uid://rno2niy6tbko" path="res://Assets/Sprites/Props&Objects/Spikes.png" id="1_2ays3"]
+[ext_resource type="PackedScene" uid="uid://6ajae8k8mwct" path="res://Scenes/Props/killzone.tscn" id="2_j1xaj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3npn"]
+atlas = ExtResource("1_2ays3")
+region = Rect2(112, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lev34"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3npn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_st27k"]
+size = Vector2(13, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o24u2"]
+size = Vector2(15, 21)
+
+[node name="Spikes" type="StaticBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_lev34")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 6)
+shape = SubResource("RectangleShape2D_st27k")
+
+[node name="Killzone" parent="." instance=ExtResource("2_j1xaj")]
+position = Vector2(-7.24554, 7.78208)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(6.74554, -2.28208)
+shape = SubResource("RectangleShape2D_o24u2")

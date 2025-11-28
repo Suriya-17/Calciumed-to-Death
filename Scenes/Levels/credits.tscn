@@ -1,0 +1,105 @@
+[gd_scene load_steps=4 format=3 uid="uid://rss1r20gyk6m"]
+
+[ext_resource type="Script" uid="uid://btq0rwjeshb4j" path="res://Scripts/title_screen.gd" id="1_owgre"]
+[ext_resource type="Texture2D" uid="uid://bfl1ssabhcrkm" path="res://Assets/Sprites/Parallax Background/Background/Background.png" id="2_gjait"]
+[ext_resource type="FontFile" uid="uid://bsudux427ijap" path="res://Assets/Fonts/DungeonFont.ttf" id="3_t6w6a"]
+
+[node name="Instructions" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_owgre")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_gjait")
+
+[node name="Ui_Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Ui_Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.5
+offset_right = 137.5
+offset_bottom = 61.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_t6w6a")
+theme_override_font_sizes/font_size = 60
+text = "    Credits"
+
+[node name="Menu_Centering" type="CenterContainer" parent="Ui_Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -109.5
+offset_top = -140.0
+offset_right = 109.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Menu_Container" type="VBoxContainer" parent="Ui_Root/Menu_Centering"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Back" type="Button" parent="Ui_Root/Menu_Centering/Menu_Container"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_t6w6a")
+theme_override_font_sizes/font_size = 46
+text = "Back
+"
+
+[node name="Buttons" type="Node" parent="."]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -570.0
+offset_top = -277.0
+offset_right = 564.0
+offset_bottom = 218.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_t6w6a")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center]
+A Game by Surizard
+Special Thanks to:
+Sprites:
+Eduardo Scarpato (itch.io)  - TileSets, Environment
+Ismartal (itch.io) - Ghost sprite
+LVGames (itch.io) - Glowing Ball
+Caz Creates Games (itch.io) - Skeleton and Bat sprites
+Music:
+Fablefly Music (itch.io) - A Welcome Haunting
+Fonts:
+vrtxrry (itch.io) - DungeonFont
+
+
+"
+
+[connection signal="pressed" from="Ui_Root/Menu_Centering/Menu_Container/Back" to="." method="_on_back_pressed"]

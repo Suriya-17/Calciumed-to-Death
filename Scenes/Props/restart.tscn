@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwirv1td11cht"]
+
+[ext_resource type="Script" uid="uid://cwwaa0y4p6q37" path="res://Scripts/restart.gd" id="1_rjri8"]
+[ext_resource type="FontFile" uid="uid://bsudux427ijap" path="res://Assets/Fonts/DungeonFont.ttf" id="2_vs2ge"]
+
+[node name="Restart" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rjri8")
+
+[node name="Retry" type="Button" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("2_vs2ge")
+theme_override_font_sizes/font_size = 10
+text = "Restart"
+
+[node name="Exit" type="Button" parent="."]
+layout_mode = 0
+offset_left = 44.0
+offset_right = 78.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("2_vs2ge")
+theme_override_font_sizes/font_size = 10
+text = "Exit
+"
+
+[connection signal="pressed" from="Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
